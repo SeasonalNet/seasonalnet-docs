@@ -42,7 +42,7 @@ Static markdown documentation for SeasonalNet, a self-managed homelab operating 
 
 All routed internal IPv6 ULAs are allocated from the SeasonalNet site prefix `fd97:418:22dd::/48`. The fourth hextet is a human-readable segment identifier matching the printed VLAN/segment number where practical. Each LAN receives a `/64`; ordinary LANs must not be assigned longer or shorter host prefixes without a documented exception.
 
-SeasonalNet-DSW1 is the Layer-3 distribution core for VLANs 10, 30, 40, 41, 42, and 43. SeasonalNet-ASW1 is the primary PoE+ access/aggregation switch and reaches DSW1 over a two-member LACP `Po1`; SeasonalNet-SW3 retains its direct DSW1 fiber uplink plus a redundant trunk to ASW1. FW4C (`192.168.1.5`) is the production edge firewall/router reached over the `10.255.255.0/30` / `fd97:418:22dd:255::/64` transit. SeasonalVPN is hosted by the SeasonalVPN VM (`192.168.1.22`). SeasonalPBX remains a PBX service endpoint and does not route Phone-LAN.
+SeasonalNet-DSW1 is the Layer-3 distribution core for VLANs 10, 30, 40, 41, 42, and 43. SeasonalNet-ASW1 is the primary PoE+ access/aggregation switch and reaches DSW1 over a two-member LACP `Po1`; SeasonalNet-SW3 retains its direct DSW1 fiber uplink plus a redundant trunk to ASW1. FW4C (`192.168.1.5`) is the production edge firewall/router reached over the `10.255.255.0/30` / `fd97:418:22dd:255::/64` transit. SeasonalVPN is hosted by the `moon` VM (`192.168.1.23`). SeasonalPBX remains a PBX service endpoint and does not route Phone-LAN.
 
 ---
 
@@ -53,28 +53,31 @@ SeasonalNet-DSW1 is the Layer-3 distribution core for VLANs 10, 30, 40, 41, 42, 
 | `192.168.1.1` | Verizon WNC-CR200A | Internet gateway and Main-LAN router |
 | `192.168.1.2` – `192.168.1.4` | Reserved | Former bridge/EDGE infrastructure assignments |
 | `192.168.1.5` | FW4C | Production OpenWrt edge firewall/router |
-| `192.168.1.6` | SeasonalAuth | Authentik / identity service |
-| `192.168.1.7` | SeasonalForge | Forgejo / source control |
-| `192.168.1.8` | SeasonalWeb / SeasonalNet | NGINX reverse proxy / Next.js SPAs / docs site |
-| `192.168.1.9` | SeasonalRain | Discord bot/service VM |
+| `192.168.1.6` | Reserved | Former Authentik / identity-service VM |
+| `192.168.1.7` | Reserved | Former Forgejo / source-control VM |
+| `192.168.1.8` | Reserved | Former NGINX / Next.js front-door VM |
+| `192.168.1.9` | Reserved | Former Discord bot/service VM |
 | `192.168.1.10` | SeasonalWX | SeasonalWeather VM / weather radio pipeline and API |
 | `192.168.1.12` | SeasonalPBX | SIP PBX / Asterisk service VM; not Phone-LAN router |
-| `192.168.1.13` | SeasonalMail | mailcow mail server (`mail.seasonalnet.org`) |
-| `192.168.1.14` | SeasonalDNS | Internal Technitium DNS resolver / local DNS management |
-| `192.168.1.15` | SeasonalMonitor | Prometheus/Grafana observability VM |
-| `192.168.1.16` | SeasonalBack | Proxmox Backup Server VM hosted on SeasonalR340 |
+| `192.168.1.13` | Reserved | Former mailcow mail server (`mail.seasonalnet.org`) |
+| `192.168.1.14` | SeasonalDNS on `moon` | Internal Technitium DNS service address |
+| `192.168.1.15` | Reserved | Former Prometheus/Grafana observability VM |
+| `192.168.1.16` | Reserved | Former Proxmox Backup Server VM hosted on SeasonalR340 |
 | `192.168.1.17` | SeasonalNAS | NAS / shared storage VM hosted on SeasonalR340 |
-| `192.168.1.18` | SeasonalSand | Sandbox execution service VM hosted on SeasonalR340 |
-| `192.168.1.19` | SeasonalDB | PostgreSQL database host for control-plane state |
-| `192.168.1.20` | SeasonalDock | Docker/control-plane application host; currently hosts `pbx-controld` |
-| `192.168.1.21` | SeasonalCA | LAN private CA / Smallstep step-ca host |
-| `192.168.1.22` | SeasonalVPN | Defguard/WireGuard VPN and routed VPN-LAN gateway |
+| `192.168.1.18` | Reserved | Former Sandbox execution service VM hosted on SeasonalR340 |
+| `192.168.1.19` | Reserved | Former PostgreSQL database host for control-plane state |
+| `192.168.1.20` | Reserved | Former Docker/control-plane application host |
+| `192.168.1.21` | Reserved | Former LAN private CA / Smallstep step-ca host |
+| `192.168.1.22` | Reserved | Former Defguard/WireGuard VPN host |
+| `192.168.1.23` | `moon` | Primary Docker service host for consolidated SeasonalNet services |
+| `192.168.1.24` | `arctic` | Proxmox Backup Server VM |
 | `192.168.1.30` | SeasonalR230 | Dell PowerEdge R230 / primary Proxmox VM host |
 | `192.168.1.31` | SeasonalR340 | Dell PowerEdge R340 / secondary Proxmox VM host |
 | `192.168.1.32` | Free | Former SeasonalR230-iDRAC Main-LAN address; BMC moved to `10.41.0.32` |
 | `192.168.1.33` | Free | Former SeasonalR340-iDRAC Main-LAN address; BMC moved to `10.41.0.33` |
-| `192.168.1.40` | seasonal-victus | Ubuntu desktop/admin workstation |
-| `192.168.1.41` | seasonal-teal-laptop | Ubuntu admin/build laptop |
+| `192.168.1.40` | slate | Fedora 45 KDE primary admin/development workstation and normal CI host |
+| `192.168.1.41` | teal | Fedora 45 KDE secondary admin/build workstation and normal CI host |
+| `192.168.1.42` | cobalt | Fedora 45 KDE CI-only slow runner host |
 | `192.168.1.52` | SeasonalBridge-ROOT | Legacy Aironet root bridge |
 | `192.168.1.53` | SeasonalBridge-NONROOT | Legacy Aironet non-root bridge; quarantined as a production path |
 | `192.168.1.54` | SeasonalNet-NP-R1 | Cisco 1921 non-production lab router |
@@ -103,7 +106,7 @@ SeasonalNet-DSW1 is the Layer-3 distribution core for VLANs 10, 30, 40, 41, 42, 
 - The authoritative ULA root is `fd97:418:22dd::/48`. Assigned `/64`s currently use segment IDs `10`, `30`, `40`, `41`, `42`, `43`, `88`, and `255`.
 - The old `fd42:*` prefixes are retired or transitional legacy space and must not be used for new assignments.
 - OSPFv2 and OSPFv3 run between DSW1 and FW4C over the routed transit and between DSW1 and SeasonalCME-R1 over Voice VLAN 10. Process IDs are locally significant.
-- CR200A primary static IPv4 routes use metric `10`; VLANs 10, 30, 40, 41, 42, and 43 return through FW4C at `192.168.1.5`, while SeasonalVPN returns through `192.168.1.22`. Future alternate or backup routes use metric `50` or higher.
+- CR200A primary static IPv4 routes use metric `10`; VLANs 10, 30, 40, 41, 42, and 43 return through FW4C at `192.168.1.5`, while SeasonalVPN returns through the `moon` VM at `192.168.1.23`. Future alternate or backup routes use metric `50` or higher.
 - Phone-LAN no longer uses SeasonalPBX as its router. SeasonalNet-DSW1 owns `10.30.0.1` / `fd97:418:22dd:30::1` on `Vlan30`.
 
 ---
@@ -123,7 +126,7 @@ SeasonalNet-DSW1 is the Layer-3 distribution core for VLANs 10, 30, 40, 41, 42, 
 
 ## Published Docs Site
 
-This documentation is published at `docs.seasonalnet.org` through the SeasonalWeb / SeasonalNet Next.js docs deployment. Design and publication requirements:
+This documentation is published at `docs.seasonalnet.org` through the moon-hosted SeasonalNet Next.js docs deployment. Design and publication requirements:
 
 - Shared header and footer consistent with all other SeasonalNet SPAs
 - Black-and-white theming
