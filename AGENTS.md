@@ -63,7 +63,7 @@ SeasonalNet-DSW1 is the Layer-3 distribution core for VLANs 10, 30, 40, 41, 42, 
 | `192.168.1.14` | SeasonalDNS on `moon` | Internal Technitium DNS service address |
 | `192.168.1.15` | Reserved | Former Prometheus/Grafana observability VM |
 | `192.168.1.16` | Reserved | Former Proxmox Backup Server VM hosted on SeasonalR340 |
-| `192.168.1.17` | SeasonalNAS | NAS / shared storage VM hosted on SeasonalR340 |
+| `192.168.1.17` | Reserved | Former NAS / shared storage VM hosted on SeasonalR340 |
 | `192.168.1.18` | Reserved | Former Sandbox execution service VM hosted on SeasonalR340 |
 | `192.168.1.19` | Reserved | Former PostgreSQL database host for control-plane state |
 | `192.168.1.20` | Reserved | Former Docker/control-plane application host |
@@ -71,6 +71,7 @@ SeasonalNet-DSW1 is the Layer-3 distribution core for VLANs 10, 30, 40, 41, 42, 
 | `192.168.1.22` | Reserved | Former Defguard/WireGuard VPN host |
 | `192.168.1.23` | `moon` | Primary Docker service host for consolidated SeasonalNet services |
 | `192.168.1.24` | `arctic` | Proxmox Backup Server VM |
+| `192.168.1.25` | `meteor` | OpenMediaVault NAS / shared-storage VM hosted on SeasonalR340 |
 | `192.168.1.30` | SeasonalR230 | Dell PowerEdge R230 / primary Proxmox VM host |
 | `192.168.1.31` | SeasonalR340 | Dell PowerEdge R340 / secondary Proxmox VM host |
 | `192.168.1.32` | Free | Former SeasonalR230-iDRAC Main-LAN address; BMC moved to `10.41.0.32` |
